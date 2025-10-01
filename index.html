@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html data-theme="light" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Serggik00 | Сервисы</title>
+<link href="style_apple.css" rel="stylesheet"/>
+<link href="favicon.ico" rel="icon"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+</head>
+<body>
+<header class="site-header">
+<div class="logo">🚀 Serggik00</div>
+<div class="controls">
+<button id="langToggle" title="Language">🇷🇺</button>
+<button id="themeToggle" title="Сменить тему">🌙</button>
+</div>
+</header>
+<div class="container">
+<section class="hero glass">
+<h1 class="title lang fade-in slide-up" data-en="Modern Services" data-ru="Современные сервисы">Современные сервисы</h1>
+<p class="subtitle lang fade-in delay" data-en="✈️ Flights • 📄 Documents • 🎨 Design" data-ru="✈️ Авиа и Отели • 📄 Документы • 🎨 Дизайн">✈️ Авиа и Отели • 📄 Документы • 🎨 Дизайн</p>
+</section>
+<section class="service glass">
+<h2 class="lang" data-en="✈️ Flights and Hotels" data-ru="✈️ Авиабилеты и отели">✈️ Авиабилеты и отели</h2>
+<p class="lang" data-en="You think about where to go — we think about how to make it easy. We find your flights, your stay, double-check the route and stay with you until you're where you dreamed to be." data-ru="Ты думаешь о том, куда поехать — мы думаем о том, как сделать это легко. Мы находим билеты, отели, проверяем маршруты и остаёмся с тобой, пока ты не окажешься там, где мечтал быть.">
+         Ты думаешь о том, куда поехать — мы думаем о том, как сделать это легко. Мы находим билеты, отели, проверяем маршруты и остаёмся с тобой, пока ты не окажешься там, где мечтал быть.</p>
+<a class="btn lang contact-button" data-en="Book Flight" data-ru="Забронировать отель" href="https://t.me/ff55ff55f">Забронировать отель</a>
+<a class="btn lang contact-button" data-en="Reviews" data-ru="Отзывы" href="https://t.me/promo_serggik">Отзывы</a>
+</section>
+<section class="service glass">
+<h2 class="lang" data-en="📄 Document Rendering" data-ru="📄 Отрисовка документов">📄 Отрисовка документов</h2>
+<p class="lang" data-en="In this craft, there’s no room for error. Every pixel is calibrated to look authentic, stylish, and clean. True visual craftsmanship." data-ru="В этом деле нет места мелочам. Мы выверяем каждый пиксель, чтобы всё выглядело правдоподобно, стильно и аккуратно. Настоящая визуальная ювелирная работа.">
+         В этом деле нет места мелочам. Мы выверяем каждый пиксель, чтобы всё выглядело правдоподобно, стильно и аккуратно. Настоящая визуальная ювелирная работа.</p>
+<a class="btn lang contact-button" data-en="Order Document" data-ru="Заказать документ" href="https://t.me/Serggik00_OtrisovcaNEW2020">Заказать документ</a>
+<a class="btn lang contact-button" data-en="Reviews" data-ru="Отзывы" href="https://t.me/Serggik00_Otrisovca_promo">Отзывы</a>
+</section>
+<section class="service glass">
+<h2 class="lang" data-en="🎨 Design Service" data-ru="🎨 Дизайн-сервис">🎨 Дизайн-сервис</h2>
+<p class="lang" data-en="More than design. It’s your style, your energy, your brand. We help you wrap your idea so it earns trust at first glance." data-ru="Больше, чем дизайн. Это твой стиль, твоя энергия, твой бренд. Мы помогаем упаковать идею так, чтобы в неё верили с первого взгляда.">
+         Больше, чем дизайн. Это твой стиль, твоя энергия, твой бренд. Мы помогаем упаковать идею так, чтобы в неё верили с первого взгляда.</p>
+<a class="btn lang contact-button" data-en="Order Design" data-ru="Заказать дизайн" href="https://t.me/Design_serggik00">Заказать дизайн</a>
+<a class="btn lang contact-button" data-en="Reviews" data-ru="Отзывы" href="https://t.me/Design_serggik00_promo">Отзывы</a>
+</section>
+</div>
+<script>
+    // Theme toggle
+    const toggleBtn = document.getElementById("themeToggle");
+    const html = document.documentElement;
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme) {
+      html.setAttribute("data-theme", savedTheme);
+      toggleBtn.textContent = savedTheme === "dark" ? "💡" : "🌙";
+    }
+    toggleBtn.addEventListener("click", () => {
+      const current = html.getAttribute("data-theme");
+      const next = current === "light" ? "dark" : "light";
+      html.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+      toggleBtn.textContent = next === "dark" ? "💡" : "🌙";
+    });
+
+    // Language toggle
+    const langBtn = document.getElementById("langToggle");
+    langBtn.addEventListener("click", () => {
+      const isRU = langBtn.textContent === "🇷🇺";
+      const lang = isRU ? "en" : "ru";
+      langBtn.textContent = isRU ? "🇬🇧" : "🇷🇺";
+
+      document.querySelectorAll(".lang").forEach(el => {
+        const translation = el.dataset[lang];
+        if (translation) el.textContent = translation;
+      });
+    });
+  </script>
+<footer>© Serggik00, 2025. Все права защищены.</footer>
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+</body>
+
+</html>
